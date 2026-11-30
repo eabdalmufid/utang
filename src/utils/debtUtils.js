@@ -23,7 +23,7 @@ export function parseDateStr(dateStr) {
   if (!dateStr) return null;
   const [d, m, y] = dateStr.split('/');
   if (!d || !m || !y) return null;
-  return new Date(parseInt(y), parseInt(m) - 1, parseInt(d));
+  return new Date(parseInt(y, 10), parseInt(m, 10) - 1, parseInt(d, 10));
 }
 
 /**
@@ -35,26 +35,6 @@ export function formatDateStr(date) {
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const y = date.getFullYear();
   return `${d}/${m}/${y}`;
-}
-
-/**
- * Format Date to YYYY-MM-DD for <input type="date">
- */
-export function dateToInputValue(date) {
-  if (!date) return '';
-  const d = String(date.getDate()).padStart(2, '0');
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const y = date.getFullYear();
-  return `${y}-${m}-${d}`;
-}
-
-/**
- * Parse YYYY-MM-DD from input to Date
- */
-export function inputValueToDate(str) {
-  if (!str) return null;
-  const [y, m, d] = str.split('-');
-  return new Date(parseInt(y), parseInt(m) - 1, parseInt(d));
 }
 
 /**
@@ -77,6 +57,19 @@ export function monthsOverdue(dueDateStr, today = new Date()) {
 }
 
 /**
+ * Calculate days difference between today and due date
+ * Positive = overdue days
+ * Negative = days remaining until due
+ */
+export function getDaysDiff(dueDateStr, today = new Date()) {
+  const due = parseDateStr(dueDateStr);
+  if (!due) return 0;
+  const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const diffTime = now.getTime() - due.getTime();
+  return Math.round(diffTime / (1000 * 60 * 60 * 24));
+}
+
+/**
  * Calculate total fine amount.
  * Fine = principal * (finePercent/100) * monthsOverdue
  */
@@ -96,4 +89,39 @@ export function getStatus(debt, today = new Date()) {
   const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   if (now > due) return 'terlambat';
   return 'belum';
+}
+
+/**
+ * Generate transparent reminder text for WhatsApp / Clipboard
+ */
+export function generateShareText(debt) {
+  const fine = calculateFine(debt.jumlah, debt.denda, debt.tempo);
+  const total = debt.jumlah + fine;
+  const overdueM = monthsOverdue(debt.tempo);
+  const status = getStatus(debt);
+
+  const lines = [
+    `*CATATAN TAGIHAN & UTANG*`,
+    `Nama: ${debt.nama}`,
+    `Status: ${status === 'lunas' ? 'LUNAS' : status === 'terlambat' ? `TERLAMBAT (${overdueM} Bulan)` : 'BELUM JATUH TEMPO'}`,
+    `-------------------------`,
+    `• Pokok Utang: Rp ${formatRupiah(debt.jumlah)}`,
+    `• Tanggal Jatuh Tempo: ${debt.tempo}`,
+  ];
+
+  if (fine > 0) {
+    lines.push(`• Denda (${debt.denda}%/bln × ${overdueM} bln): Rp ${formatRupiah(fine)}`);
+  }
+
+  lines.push(`• Total Tagihan: Rp ${formatRupiah(total)}`);
+  lines.push(`-------------------------`);
+  lines.push(`Rincian transparan dapat dicek langsung di tautan:`);
+  
+  if (typeof window !== 'undefined') {
+    const url = new URL(window.location.href);
+    url.searchParams.set('q', debt.nama);
+    lines.push(url.toString());
+  }
+
+  return lines.join('\n');
 }

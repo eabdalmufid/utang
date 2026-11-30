@@ -17,15 +17,14 @@ export default function Ticker({ debts }) {
   if (top3.length === 0) return null;
 
   return (
-    <div className={styles.ticker} aria-label="Top 3 utang terbesar">
-      <span className={styles.label}>🔥 TOP 3</span>
-      <div className={styles.track}>
-        <div className={styles.content}>
-          {top3.map((d, i) => (
+    <div className={styles.tickerBar} aria-label="Tagihan aktif terbesar">
+      <span className={styles.badge}>TOP TAGIHAN</span>
+      <div className={styles.scrollArea}>
+        <div className={styles.track}>
+          {top3.map((d, index) => (
             <span key={d.id} className={styles.item}>
-              <span className={styles.rank}>#{i + 1}</span>
+              <span className={styles.rank}>#{index + 1}</span>
               <span className={styles.name}>{d.nama}</span>
-              <span className={styles.sep}>—</span>
               <span className={styles.amount}>Rp {formatRupiah(d.total)}</span>
             </span>
           ))}

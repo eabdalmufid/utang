@@ -3,52 +3,70 @@
 }
 
 :root {
-  --primary: #d86f5b;
-  --primary-dark: #b95543;
-  --danger: #c85c4c;
-  --danger-light: #f9e3de;
-  --warning: #bd8644;
-  --warning-light: #f5ead9;
-  --success: #4c9a7b;
-  --success-light: #e1f1ea;
-  --navy: #243443;
-  --canvas: #f5f5f1;
-  --mint: #8fd3b7;
-  --mint-soft: #e3f2eb;
-  --mint-dark: #32765c;
-  --line: #e3e3de;
-  --line-strong: #d2d3cc;
-  --muted: #788079;
-  --gray-50: #fafaf8;
-  --gray-100: #f1f2ee;
-  --gray-200: #e3e3de;
-  --gray-300: #d2d3cc;
-  --gray-400: #9ba19c;
-  --gray-500: #788079;
-  --gray-600: #5c6660;
-  --gray-700: #3e4b45;
-  --gray-800: #2d3a35;
-  --gray-900: #243443;
-  --white: #ffffff;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-  --radius: 14px;
-  --radius-sm: 8px;
+  /* Crisp Comic Palette */
+  --manga-ink: #16171d;
+  --manga-ink-muted: #525866;
+  --manga-paper: #f8f7f2;
+  --manga-card: #ffffff;
+  
+  /* Status Colors */
+  --manga-red: #d92d20;
+  --manga-red-soft: #fef3f2;
+  --manga-amber: #b54708;
+  --manga-amber-soft: #fffaeb;
+  --manga-green: #027a48;
+  --manga-green-soft: #ecfdf3;
+  
+  /* Crisp Comic Strokes & Shadows (Tidak Kaku tapi Tidak Over-Rounded) */
+  --border-comic: 1.5px solid var(--manga-ink);
+  --shadow-comic: 2.5px 2.5px 0px var(--manga-ink);
+  --shadow-comic-sm: 1.5px 1.5px 0px var(--manga-ink);
+  
+  /* Moderate Radii (Deliberate, not pill-shaped) */
+  --radius-card: 8px;
+  --radius-btn: 6px;
+  --radius-badge: 4px;
+  
+  /* Clean, highly readable typography for ordinary users */
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--gray-800);
-  background: var(--canvas);
-  -webkit-font-smoothing: antialiased;
+html {
+  background-color: var(--manga-paper);
+  color: var(--manga-ink);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--manga-ink);
+  background: var(--manga-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100svh;
+}
+
 #root {
   min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+:focus-visible {
+  outline: 2px solid var(--manga-ink);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, button, select {
+  font-family: inherit;
 }

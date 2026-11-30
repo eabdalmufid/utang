@@ -1,71 +1,85 @@
 .card {
-  background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: 0 3px 12px rgba(36, 52, 67, 0.05);
-  padding: 14px;
-  border: 1px solid var(--line);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  background: var(--manga-card);
+  border: var(--border-comic);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-comic);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .cardOverdue {
-  border-color: #e8b3a8;
-  background: #fffaf8;
+  background: #fffdfd;
 }
 
 .cardLunas {
-  opacity: 0.6;
+  background: #fcfdfc;
+  opacity: 0.92;
 }
 
 .header {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 12px;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px dashed #dedcd2;
+  padding-bottom: 10px;
 }
 
-.nameRow {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.name {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--gray-900);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.statusBadge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
+.idBadge {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.3px;
-  width: fit-content;
+  color: var(--manga-ink-muted);
+  text-transform: uppercase;
 }
 
-.statusLunas {
-  background: var(--success-light);
-  color: #065f46;
+.borrowerName {
+  margin: 2px 0 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--manga-ink);
+  line-height: 1.2;
 }
 
-.statusBelum {
-  background: var(--gray-100);
-  color: var(--gray-600);
+.stampArea {
+  flex-shrink: 0;
 }
 
-.statusTerlambat {
-  background: var(--danger-light);
-  color: #9f4538;
+.stampOverdue {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--manga-red);
+  background: var(--manga-red-soft);
+  border: 1px solid var(--manga-red);
+  padding: 3px 8px;
+  border-radius: var(--radius-badge);
 }
 
-.body {
+.stampBelum {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--manga-amber);
+  background: var(--manga-amber-soft);
+  border: 1px solid var(--manga-amber);
+  padding: 3px 8px;
+  border-radius: var(--radius-badge);
+}
+
+.stampLunas {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--manga-green);
+  background: var(--manga-green-soft);
+  border: 1px solid var(--manga-green);
+  padding: 3px 8px;
+  border-radius: var(--radius-badge);
+}
+
+.bodyList {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -74,73 +88,192 @@
 .row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
+  font-size: 13px;
 }
 
-.label {
-  color: var(--gray-500);
-  font-size: 13px;
+.rowLabel {
+  color: var(--manga-ink-muted);
+}
+
+.rowValue {
+  font-weight: 700;
+  color: var(--manga-ink);
+}
+
+.rowValueMuted {
+  color: var(--manga-ink-muted);
+  font-size: 12px;
+}
+
+.dateInfo {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.badgeLate {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--manga-red);
+  background: var(--manga-red-soft);
+  padding: 1px 5px;
+  border-radius: var(--radius-badge);
+}
+
+.badgeRemain {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--manga-amber);
+  background: var(--manga-amber-soft);
+  padding: 1px 5px;
+  border-radius: var(--radius-badge);
+}
+
+.rowDenda {
+  background: var(--manga-red-soft);
+  border: 1px dashed var(--manga-red);
+  padding: 8px 10px;
+  border-radius: var(--radius-badge);
+}
+
+.dendaTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--manga-red);
+  display: block;
+}
+
+.dendaFormula {
+  font-size: 11px;
+  color: var(--manga-ink-muted);
+}
+
+.dendaAmount {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--manga-red);
+}
+
+.totalBox {
+  margin-top: 4px;
+  padding: 12px;
+  background: var(--manga-ink);
+  color: #ffffff;
+  border-radius: var(--radius-btn);
   display: flex;
   align-items: center;
-  gap: 2px;
+  justify-content: space-between;
 }
 
-.sub {
+.totalLabel {
   font-size: 11px;
-  color: var(--danger);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
 }
 
-.value {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--gray-700);
-  text-align: right;
-  overflow-wrap: anywhere;
+.totalAmount {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.01em;
 }
 
-.fineValue {
-  color: var(--danger);
+/* How to pay info box */
+.howToPayBox {
+  background: var(--manga-paper);
+  border: 1px solid #dcd9d0;
+  border-radius: var(--radius-btn);
+  padding: 12px;
+  font-size: 12px;
 }
 
-.totalRow {
-  margin-top: 4px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-
-.totalValue {
-  font-size: 15px;
+.howToPayTitle {
+  margin: 0 0 6px 0;
   font-weight: 700;
-  color: var(--gray-900);
+  color: var(--manga-ink);
 }
 
-@media (max-width: 420px) {
-  .card {
-    padding: 16px;
-    border-radius: 12px;
+.howToPayList {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--manga-ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.45;
+}
+
+/* Actions */
+.actionRow {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.waBtn,
+.copyBtn,
+.helpBtn {
+  min-height: 44px;
+  border-radius: var(--radius-btn);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: var(--border-comic);
+  box-shadow: var(--shadow-comic-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.waBtn:active,
+.copyBtn:active,
+.helpBtn:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0 0 0 transparent;
+}
+
+.waBtn {
+  flex: 1.2;
+  background: #25d366;
+  color: #ffffff;
+}
+
+.copyBtn {
+  flex: 1;
+  background: #ffffff;
+  color: var(--manga-ink);
+}
+
+.copySuccess {
+  background: var(--manga-green-soft);
+  color: var(--manga-green);
+  border-color: var(--manga-green);
+}
+
+.helpBtn {
+  background: var(--manga-paper);
+  color: var(--manga-ink-muted);
+  font-size: 12px;
+  padding: 8px 10px;
+}
+
+@media (max-width: 380px) {
+  .actionRow {
+    flex-wrap: wrap;
   }
 
-  .header {
-    margin-bottom: 14px;
+  .waBtn {
+    flex: 1 1 100%;
   }
 
-  .name {
-    font-size: 16px;
-  }
-
-  .row {
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .label {
+  .copyBtn, .helpBtn {
     flex: 1;
-    min-width: 0;
-  }
-
-  .value {
-    text-align: left;
-    max-width: 58%;
   }
 }
