@@ -81,7 +81,6 @@ function App() {
             <div className="brandIcon" aria-hidden="true">U</div>
             <div>
               <h1 className="brandHeading">Catatan Utang</h1>
-              <p className="brandDesc">Rincian Transparansi Pinjaman</p>
             </div>
           </div>
           <span className="activeTag">{activeDebts.length} Tagihan Aktif</span>
@@ -91,12 +90,6 @@ function App() {
 
       {/* Konten Halaman */}
       <main className="mainContent">
-        {/* Banner Penjelasan Sederhana untuk Pengutang / Orang Awam */}
-        <div className="helperBanner">
-          <p className="helperText">
-            Halaman ini memudahkan peminjam melihat rincian pokok, jatuh tempo, denda keterlambatan (jika ada), serta total yang harus dibayar secara transparan.
-          </p>
-        </div>
 
         {/* Ringkasan Finansial */}
         <Summary debts={activeDebts} />
@@ -108,7 +101,7 @@ function App() {
             <input
               className="searchInputField"
               type="search"
-              placeholder="Ketik nama Anda untuk mencari tagihan…"
+              placeholder="Ketik nama"
               value={search}
               onChange={e => setSearch(e.target.value)}
               aria-label="Cari nama peminjam"
@@ -183,7 +176,7 @@ function App() {
       {/* Footer */}
       <footer className="mainFooter">
         <p className="footerNotice">
-          Data tagihan tercatat resmi. Untuk konfirmasi pembayaran, silakan hubungi via WhatsApp.
+          Data tagihan tercatat resmi.
         </p>
       </footer>
     </div>

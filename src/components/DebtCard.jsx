@@ -10,25 +10,11 @@ import {
 import styles from './DebtCard.module.css';
 
 export default function DebtCard({ debt }) {
-  const [copied, setCopied] = useState(false);
-  const [showHowToPay, setShowHowToPay] = useState(false);
-
   const status = getStatus(debt);
   const fine = calculateFine(debt.jumlah, debt.denda, debt.tempo);
   const total = debt.jumlah + fine;
   const overdueMonths = monthsOverdue(debt.tempo);
   const daysDiff = getDaysDiff(debt.tempo);
-
-  const handleCopy = async () => {
-    try {
-      const text = generateShareText(debt);
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
 
   const handleShareWhatsApp = () => {
     const text = generateShareText(debt);
@@ -118,18 +104,6 @@ export default function DebtCard({ debt }) {
         </div>
       </div>
 
-      {/* Petunjuk Cara Bayar jika dibuka */}
-      {showHowToPay && (
-        <div className={styles.howToPayBox}>
-          <p className={styles.howToPayTitle}>Petunjuk Pembayaran & Konfirmasi:</p>
-          <ol className={styles.howToPayList}>
-            <li>Lakukan transfer sesuai total tagihan di atas ke rekening yang telah disepakati.</li>
-            <li>Setelah transfer berhasil, klik tombol <strong>"Kirim ke WhatsApp"</strong> di bawah untuk mengirim konfirmasi dan bukti transfer.</li>
-            <li>Status catatan ini akan langsung diperbarui menjadi <strong>Sudah Lunas</strong> setelah diverifikasi.</li>
-          </ol>
-        </div>
-      )}
-
       {/* Tombol Aksi Ramah Jempol */}
       <div className={styles.actionRow}>
         <button
@@ -139,25 +113,6 @@ export default function DebtCard({ debt }) {
           aria-label={`Kirim tagihan ${debt.nama} ke WhatsApp`}
         >
           Kirim ke WhatsApp
-        </button>
-
-        <button
-          type="button"
-          onClick={handleCopy}
-          className={`${styles.copyBtn} ${copied ? styles.copySuccess : ''}`}
-          aria-label="Salin rincian tagihan"
-        >
-          {copied ? 'Tersalin' : 'Salin Rincian'}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowHowToPay(!showHowToPay)}
-          className={styles.helpBtn}
-          aria-expanded={showHowToPay}
-          aria-label="Tampilkan cara pembayaran"
-        >
-          {showHowToPay ? 'Tutup' : 'Cara Bayar'}
         </button>
       </div>
     </article>

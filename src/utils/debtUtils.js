@@ -94,6 +94,7 @@ export function getStatus(debt, today = new Date()) {
 /**
  * Generate transparent reminder text for WhatsApp / Clipboard
  */
+
 export function generateShareText(debt) {
   const fine = calculateFine(debt.jumlah, debt.denda, debt.tempo);
   const total = debt.jumlah + fine;
@@ -101,26 +102,28 @@ export function generateShareText(debt) {
   const status = getStatus(debt);
 
   const lines = [
-    `*CATATAN TAGIHAN & UTANG*`,
+    `*CATATAN TAGIHAN*`,
+    ``,
     `Nama: ${debt.nama}`,
-    `Status: ${status === 'lunas' ? 'LUNAS' : status === 'terlambat' ? `TERLAMBAT (${overdueM} Bulan)` : 'BELUM JATUH TEMPO'}`,
-    `-------------------------`,
-    `• Pokok Utang: Rp ${formatRupiah(debt.jumlah)}`,
-    `• Tanggal Jatuh Tempo: ${debt.tempo}`,
+    `Status: ${status === 'lunas' ? 'Lunas' : status === 'terlambat' ? `Terlambat (${overdueM} bulan)` : 'Belum jatuh tempo'}`,
+    ``,
+    `Pokok Utang: Rp ${formatRupiah(debt.jumlah)}`,
+    `Jatuh Tempo: ${debt.tempo}`,
   ];
 
   if (fine > 0) {
-    lines.push(`• Denda (${debt.denda}%/bln × ${overdueM} bln): Rp ${formatRupiah(fine)}`);
+    lines.push(`Denda: Rp ${formatRupiah(fine)}`);
   }
 
-  lines.push(`• Total Tagihan: Rp ${formatRupiah(total)}`);
-  lines.push(`-------------------------`);
-  lines.push(`Rincian transparan dapat dicek langsung di tautan:`);
-  
+  lines.push(
+    `Total Tagihan: Rp ${formatRupiah(total)}`,
+    ``
+  );
+
   if (typeof window !== 'undefined') {
     const url = new URL(window.location.href);
     url.searchParams.set('q', debt.nama);
-    lines.push(url.toString());
+    lines.push(`Rincian: ${url.toString()}`);
   }
 
   return lines.join('\n');
